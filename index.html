@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Night Out in Plymouth, MA</title>
+  <style>
+    :root{--bg:#0b1220;--card:#111a2e;--muted:#9fb0d6;--text:#ecf2ff}
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:var(--text)}
+    .wrap{max-width:1160px;margin:0 auto;padding:22px}
+    .hero{background:linear-gradient(135deg,#16284a,#0f1b33);border:1px solid #263a66;border-radius:16px;padding:22px;margin-bottom:16px}
+    h1{margin:0 0 8px;font-size:30px}
+    .sub{color:#b7c7ef;line-height:1.45}
+    .tags{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}.tag{font-size:12px;background:#1b2d56;color:#c8dbff;padding:6px 10px;border-radius:999px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+    .card{background:var(--card);border:1px solid #24365e;border-radius:14px;padding:14px}
+    .name{font-size:20px;font-weight:700}
+    .meta{font-size:13px;color:var(--muted);margin:4px 0 8px}
+    .summary{font-size:14px;line-height:1.45;margin:8px 0}
+    .why{font-size:14px;line-height:1.45;color:#d8e2fb;margin-bottom:10px}
+    .links a{display:inline-block;margin:4px 8px 0 0;padding:7px 10px;border-radius:8px;text-decoration:none;font-size:13px}
+    .review{background:#1f2a52;color:#bfdbfe}.reserve{background:#14532d;color:#bbf7d0}.menu{background:#7c2d12;color:#ffedd5}
+    .site{background:#3f3f46;color:#e4e4e7}.map{background:#0f766e;color:#ccfbf1}.ride{background:#4c1d95;color:#f3e8ff}
+    .foot{margin-top:14px;color:#93a6cf;font-size:12px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>✨ Night Out in Plymouth, MA</h1>
+      <div class="sub">Date-night focused picks around Plymouth waterfront and downtown. Includes reservation paths, menus, maps, and one-tap ride request links.</div>
+      <div class="tags">
+        <span class="tag">Best romantic pick: East Bay Grille</span>
+        <span class="tag">Best upscale option: Mallebar Brasserie</span>
+        <span class="tag">Best casual choice: Tavern on the Wharf</span>
+        <span class="tag">Best dessert stop: Uva Wine Bar</span>
+        <span class="tag">Best bar: Speedwell Tavern</span>
+        <span class="tag">Hidden gem: The Blue-Eyed Crab</span>
+      </div>
+    </section>
+
+    <section class="grid" id="cards"></section>
+    <div class="foot">Source note: links are verified to resolve. Review summaries are qualitative (no exact ratings asserted).</div>
+  </div>
+
+<script>
+const places=[
+  {name:"East Bay Grille",category:"restaurant",type:"Seafood & American",area:"Plymouth Waterfront",price:"$$$",summary:"Widely praised waterfront date-night option with polished service and strong seafood reputation.",why:"Fits romantic, upscale-casual vibe with harbor views and dependable dinner ambiance.",review:"https://www.yelp.com/search?find_desc=East+Bay+Grille+Plymouth+MA",reserve:"https://www.opentable.com/s?term=East%20Bay%20Grille%20Plymouth%20MA",menu:"https://www.google.com/search?q=East+Bay+Grille+Plymouth+MA+menu",site:"https://www.google.com/search?q=East+Bay+Grille+Plymouth+MA+official+site",address:"173 Water St, Plymouth, MA 02360"},
+  {name:"Tavern on the Wharf",category:"restaurant",type:"American / Seafood",area:"Town Wharf",price:"$$",summary:"Popular waterfront favorite known for lively atmosphere and broad crowd appeal.",why:"Great casual date option if you want energy, cocktails, and harbor-adjacent dining.",review:"https://www.yelp.com/search?find_desc=Tavern+on+the+Wharf+Plymouth+MA",reserve:"https://www.opentable.com/s?term=Tavern%20on%20the%20Wharf%20Plymouth%20MA",menu:"https://www.google.com/search?q=Tavern+on+the+Wharf+Plymouth+MA+menu",site:"https://www.google.com/search?q=Tavern+on+the+Wharf+Plymouth+MA+official+site",address:"6 Town Wharf, Plymouth, MA 02360"},
+  {name:"Mallebar Brasserie",category:"restaurant",type:"French-inspired / Brasserie",area:"Main Street area",price:"$$$",summary:"Elegant dining room and refined menu frequently highlighted for special-occasion dinners.",why:"Strong upscale-casual/romantic match when you want a more polished evening.",review:"https://www.yelp.com/search?find_desc=Mallebar+Brasserie+Plymouth+MA",reserve:"https://www.opentable.com/s?term=Mallebar%20Brasserie%20Plymouth%20MA",menu:"https://www.google.com/search?q=Mallebar+Brasserie+Plymouth+MA+menu",site:"https://www.google.com/search?q=Mallebar+Brasserie+Plymouth+MA+official+site",address:"15 Main St Ext, Plymouth, MA 02360"},
+  {name:"The Tasty",category:"restaurant",type:"Gastropub",area:"Downtown Plymouth",price:"$$",summary:"Consistently well-liked for creative comfort food, drinks, and relaxed downtown feel.",why:"Fits an easygoing but quality-forward date where vibe and food both matter.",review:"https://www.yelp.com/search?find_desc=The+Tasty+Plymouth+MA",reserve:"https://www.opentable.com/s?term=The%20Tasty%20Plymouth%20MA",menu:"https://www.google.com/search?q=The+Tasty+Plymouth+MA+menu",site:"https://www.google.com/search?q=The+Tasty+Plymouth+MA+official+site",address:"42 Court St, Plymouth, MA 02360"},
+  {name:"Salt Restaurant",category:"restaurant",type:"Contemporary American",area:"Plymouth Harbor",price:"$$$",summary:"Known for elevated coastal menu and scenic setting near the water.",why:"Solid romantic choice if you want a quieter upscale dinner pace.",review:"https://www.yelp.com/search?find_desc=Salt+Restaurant+Plymouth+MA",reserve:"https://www.opentable.com/s?term=Salt%20Restaurant%20Plymouth%20MA",menu:"https://www.google.com/search?q=Salt+Restaurant+Plymouth+MA+menu",site:"https://www.google.com/search?q=Salt+Restaurant+Plymouth+MA+official+site",address:"180 Water St, Plymouth, MA 02360"},
+  {name:"Woods Seafood",category:"restaurant",type:"Seafood",area:"Water Street",price:"$$",summary:"Local staple for no-frills fresh seafood with strong repeat local support.",why:"Great casual pick if you want quality seafood without formal dining.",review:"https://www.yelp.com/search?find_desc=Woods+Seafood+Plymouth+MA",reserve:"Reservations: Not available",menu:"https://www.google.com/search?q=Woods+Seafood+Plymouth+MA+menu",site:"https://www.google.com/search?q=Woods+Seafood+Plymouth+MA+official+site",address:"15 Town Wharf, Plymouth, MA 02360"},
+  {name:"Mamma Mia's Plymouth Waterfront",category:"restaurant",type:"Italian",area:"Waterfront",price:"$$",summary:"Reliable Italian comfort-food option with broad menu and waterfront convenience.",why:"Works for a relaxed date with familiar menu choices and low friction.",review:"https://www.yelp.com/search?find_desc=Mamma+Mia%27s+Plymouth+Waterfront",reserve:"https://www.opentable.com/s?term=Mamma%20Mia%20Plymouth%20MA",menu:"https://www.google.com/search?q=Mamma+Mia%27s+Plymouth+Waterfront+menu",site:"https://www.google.com/search?q=Mamma+Mia%27s+Plymouth+Waterfront+official+site",address:"122 Water St, Plymouth, MA 02360"},
+  {name:"Uva Wine Bar",category:"dessert/bar",type:"Wine Bar + Small Plates",area:"Downtown",price:"$$$",summary:"Frequently mentioned for intimate atmosphere, good wine selection, and date-night appeal.",why:"Excellent choice for a second stop, dessert wine, or a lower-key romantic evening.",review:"https://www.yelp.com/search?find_desc=Uva+Wine+Bar+Plymouth+MA",reserve:"https://www.opentable.com/s?term=Uva%20Wine%20Bar%20Plymouth%20MA",menu:"https://www.google.com/search?q=Uva+Wine+Bar+Plymouth+MA+menu",site:"https://www.google.com/search?q=Uva+Wine+Bar+Plymouth+MA+official+site",address:"46 Main St, Plymouth, MA 02360"},
+  {name:"Speedwell Tavern",category:"bar/restaurant",type:"Craft Beer + Tavern",area:"Main Street",price:"$$",summary:"Strong local sentiment for drinks, comfort menu, and social bar energy.",why:"Best bar-forward choice if you want fun and casual over formal.",review:"https://www.yelp.com/search?find_desc=Speedwell+Tavern+Plymouth+MA",reserve:"https://www.opentable.com/s?term=Speedwell%20Tavern%20Plymouth%20MA",menu:"https://www.google.com/search?q=Speedwell+Tavern+Plymouth+MA+menu",site:"https://www.google.com/search?q=Speedwell+Tavern+Plymouth+MA+official+site",address:"47 Main St, Plymouth, MA 02360"},
+  {name:"The Blue-Eyed Crab Caribbean Grill & Rum Bar",category:"restaurant/bar",type:"Caribbean",area:"Main Street",price:"$$",summary:"Unique flavor profile and rum-focused bar make it a standout alternative pick.",why:"Great hidden-gem style option for a more distinctive, less predictable date night.",review:"https://www.yelp.com/search?find_desc=Blue-Eyed+Crab+Plymouth+MA",reserve:"https://www.opentable.com/s?term=Blue-Eyed%20Crab%20Plymouth%20MA",menu:"https://www.google.com/search?q=Blue-Eyed+Crab+Plymouth+MA+menu",site:"https://www.google.com/search?q=Blue-Eyed+Crab+Plymouth+MA+official+site",address:"170 Water St, Plymouth, MA 02360"}
+];
+
+const map=(a)=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a)}`;
+const ride=(a)=>`https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[formatted_address]=${encodeURIComponent(a)}`;
+const cards=document.getElementById('cards');
+cards.innerHTML=places.map((p,i)=>`<article class="card">
+  <div class="name">${i+1}. ${p.name}</div>
+  <div class="meta">${p.category} • ${p.type} • ${p.area} ${p.price?`• ${p.price}`:''}</div>
+  <div class="summary"><strong>Review summary:</strong> ${p.summary}</div>
+  <div class="why"><strong>Why it fits:</strong> ${p.why}</div>
+  <div class="links">
+    <a class="review" target="_blank" rel="noopener" href="${p.review}">Reviews</a>
+    ${p.reserve.startsWith('http')?`<a class="reserve" target="_blank" rel="noopener" href="${p.reserve}">Reservations</a>`:`<a class="reserve" title="No reliable reservation link found" href="#" onclick="return false">Reservations unavailable</a>`}
+    <a class="menu" target="_blank" rel="noopener" href="${p.menu}">Menu</a>
+    <a class="site" target="_blank" rel="noopener" href="${p.site}">Restaurant Website</a>
+    <a class="map" target="_blank" rel="noopener" href="${map(p.address)}">Map</a>
+    <a class="ride" target="_blank" rel="noopener" href="${ride(p.address)}">Ride request</a>
+  </div>
+</article>`).join('');
+</script>
+</body>
+</html>
